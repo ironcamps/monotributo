@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node build.mjs && node firebase-web/build.mjs && node --check dist/firebase/auth.js && node --check dist/firebase/dashboard.js && node --test worker.test.mjs firebase-web/*.test.mjs",
+    "test": "node build.mjs && node firebase-web/build.mjs && node --check dist/firebase/auth.js && node --check dist/firebase/dashboard.js && node --check dist/firebase/emitir.js && node --test worker.test.mjs firebase-web/*.test.mjs",
     "dev": "node build.mjs && node preview.mjs",
     "build:firebase": "node firebase-web/build.mjs"
   },

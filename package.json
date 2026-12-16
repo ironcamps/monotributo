@@ -1,0 +1,7 @@
+{
+  "name":"monotributo-familiar",
+  "private":true,
+  "type":"module",
+  "scripts":{"build":"node build.mjs","test":"node build.mjs && node --test worker.test.mjs","dev":"node build.mjs && node preview.mjs"},
+  "engines":{"node":">=20"}
+}

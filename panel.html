@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Monotributo · Diego y Lucía</title>
+<style>
+*{box-sizing:border-box}body{--ink:#132f35;--muted:#5b7075;--line:#dde6e6;--green:#087661;--d:#10a486;--l:#8571db;margin:0;background:#f4f7f7;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit;border-radius:9px;border:1px solid #d3dfe0;background:white;padding:10px 14px}button,select{cursor:pointer;font-weight:550}button:hover,select:hover{background:#edf5f4}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d49428;outline-offset:2px}button,nav,.row,.controls,.name,header,.legend,.badge{display:flex;align-items:center;gap:10px}.row,header{justify-content:space-between}button{justify-content:center}svg{flex:none;vertical-align:middle}a,.link{color:var(--green);font-weight:600}.link{background:none;border:none;padding:6px;font-size:13px}
+.wrap{max-width:1200px;width:92%;margin:auto}.top{background:white;border-bottom:1px solid var(--line)}header{height:74px}.brand{font-size:21px;font-weight:720;letter-spacing:-.8px;display:flex;align-items:center;gap:10px}nav{height:100%;gap:20px}nav button{font-size:14px;color:var(--muted);height:100%;border:0;background:transparent;border-radius:0;padding:3px 5px 0;border-bottom:3px solid transparent}nav .active{color:var(--green);border-color:var(--green)}.pill,.badge{font-size:12px;font-weight:550;border-radius:7px;color:#476064;background:#eff4f4;padding:5px 9px}.pill{white-space:nowrap}.badge{background:#e7f6ef;color:#07624f}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#055347}
+h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-1.1px;font-weight:700}h2{font-size:18px;letter-spacing:-.45px}h3{font-size:16px}small,.muted,.note,footer{color:var(--muted);font-size:13px}.heading{margin:32px 0 23px}.heading p{margin-top:4px}.cards,.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.split{grid-template-columns:minmax(0,2.06fr) minmax(0,1fr);margin:18px 0}
+.card,dialog{border-radius:17px;background:white;border:1px solid var(--line);padding:23px 24px;box-shadow:0 2px 4px #153a3904;min-width:0}
+.avatar{display:inline-grid;place-items:center;border-radius:50%;font-size:14px;width:34px;height:34px;background:#dcf5ed;color:#04715a;font-weight:650}.lucia{background:#efeaff;color:#664cba}
+.kpi{position:relative;overflow:hidden}.kpi>*{position:relative}.value{font-weight:680;font-size:clamp(23px,2.1vw,30px);margin:18px 0 8px;letter-spacing:-.9px;line-height:1.25}.meter{background:#eaf0f0;height:8px;border-radius:10px;margin:11px 0 14px;overflow:hidden}.meter div{height:100%;border-radius:10px}.kpi .row{font-size:13px}.kpi strong{font-size:14px}.kpi .pct{font-weight:650}.family{background:#123e40;color:white;border-color:#123e40}.family .muted,.family small{color:#c3dcdb}.family .meter{background:#426463}.family .avatar,.family .pill{background:#ffffff16;color:#c6f8e7}.family:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse 155px 121px at 104% -18%,transparent 0 10px,#78dabb24 11px,transparent 12px 16px);mask-image:linear-gradient(220deg,black,transparent 58%)}
+.legend{font-size:12px;gap:16px}.dot{display:inline-block;height:9px;width:9px;border-radius:3px;margin-right:5px}.plot{display:grid;grid-template-columns:49px 1fr;margin:30px 0 23px;height:176px}.scale,.bars{position:relative}.scale span{position:absolute;right:9px;transform:translateY(50%);font-size:12px;color:var(--muted)}.bars{display:flex;align-items:stretch;justify-content:space-around}.bars .grid{position:absolute;width:100%;border-top:1px dashed #dce5e5}.bar{flex:1;display:flex;flex-direction:column-reverse;position:relative;align-items:center;justify-content:start;border:0;border-radius:5px;padding:0;gap:0;background:transparent}.bar>i{display:block;width:57%;max-width:38px}.bar>i:last-of-type{border-radius:5px 5px 0 0}.bar label{position:absolute;top:104%;font-size:12px;color:var(--muted);font-weight:400;cursor:pointer}.tip{display:none;position:absolute;background:#122f37;color:white;padding:12px 14px;border-radius:10px;min-width:190px;bottom:45%;z-index:2;box-shadow:0 4px 14px #17323a22;font-size:12px;text-align:left;line-height:1.7;pointer-events:none}.bar:hover .tip,.bar:focus-visible .tip{display:block}.bar:hover{background:#183c3b08}.proj{margin-top:21px}.proj .row{margin:8px 0}.proj b{font-size:16px}.note{line-height:1.55;font-size:12px;margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.warn,.attention{color:#9c5002;background:#fff2df;border-radius:8px;font-size:13px;padding:9px 12px}.attention{padding:3px 7px;font-size:12px}.blank{padding:28px 0;color:var(--muted);text-align:center}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}th,td{text-align:left;border-bottom:1px solid #e9eeee;padding:13px 8px}th{color:var(--muted);font-size:12px;font-weight:550;background:#f5f8f8}tr:last-child td{border:0}td:last-child,th:last-child{text-align:right;font-weight:600}td:first-child,th:first-child{padding-left:12px}td:last-child,th:last-child{padding-right:12px}.scroll{overflow:auto;margin:17px 0 0}td .avatar{height:24px;width:24px;font-size:12px;margin-right:7px}.controls{flex-wrap:wrap}.filters{margin-top:20px}.selected{background:#e7f6ef}.pager{margin-top:16px;flex-wrap:wrap}footer{margin:22px auto 36px;font-size:12px}.review{margin-top:14px}.review p{margin-top:9px}.review ol{padding-left:20px}
+dialog{width:440px;max-width:94%;padding:26px;color:inherit}dialog::backdrop{background:#12303466;backdrop-filter:blur(2px)}dialog select,dialog input{display:block;width:100%;margin:6px 0 15px;font-size:16px}dialog label{font-weight:550}dialog .value{font-size:24px}dialog .primary{width:100%;margin-top:20px}#result{padding:17px;background:#f1f7f6;border-radius:10px}#result .row{margin-bottom:7px}.close{font-size:23px;padding:0 8px;background:transparent;border:none}.spaced{margin:14px 0 22px}#period{max-width:100%}#period:empty{display:none}.info{margin:15px 0}
+@media(max-width:1000px){header{height:auto;flex-wrap:wrap;padding-top:15px}nav{width:100%;order:3;height:48px;overflow:auto}nav button{white-space:nowrap}.heading{flex-wrap:wrap;gap:15px}.card{padding:18px}.cards,.split{gap:12px}.kpi .row{flex-wrap:wrap;gap:4px}.split{grid-template-columns:1.6fr 1fr}.value{font-size:22px}.pill{font-size:12px}.plot{height:166px}}
+@media(max-width:790px){.cards,.split{grid-template-columns:1fr}.wrap{width:93%}.heading{margin:22px 0 16px}h1{font-size:26px}.heading .controls{width:100%;justify-content:space-between}.kpi .value{margin:13px 0 8px;font-size:26px}.kpi .row{font-size:13px}.kpi strong{font-size:14px}.plot{grid-template-columns:40px 1fr}.bar label,.scale span{font-size:10px}.bar>i{width:70%}.card>.row:not(.kpi .row){flex-wrap:wrap}nav{gap:14px}nav button{font-size:13px;padding:2px 0}.tip{min-width:159px;padding:9px;font-size:12px}.controls>*{min-width:0;max-width:100%}#period,.primary{font-size:13px;padding:10px}.legend{gap:9px}h2{font-size:17px}footer{line-height:1.8}.brand{font-size:19px}.badge{font-size:12px}.filters input{width:100%}}
+@media(min-width:690px) and (max-width:880px){
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .family{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:2px 22px;align-items:center}
+ .family .value{grid-column:1;grid-row:2/4;margin-top:7px}
+ .family .meter{margin:7px 0}
+ .family .row:last-child{grid-column:2}
+ .split{grid-template-columns:1fr}
+ .split article:nth-child(2){display:grid;grid-template-columns:1fr 1fr;gap:5px 28px}
+ .split article:nth-child(2) .note{grid-column:span 2}
+ .plot{height:180px}
+}
+@media(max-width:440px){.scroll table{font-size:13px}.tip{min-width:142px}.bar label{line-height:1.05}.plot{height:148px}.card{padding:15px}.wrap{width:94%}}
+.refresh{padding:12px;color:var(--green)}
+select,#period{appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 20 20'%3E%3Cpath d='m5 7 5 5 5-5' fill='none' stroke='%23204444' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.kpi .row,.muted,.legend,th,.link,.pill{font-size:14px}
+.heading .controls{gap:8px}
+@media(max-width:1020px){.heading .controls{font-size:14px}.kpi .row,.pill{font-size:13px}}
+@media(max-width:430px){.heading .controls{gap:4px}#period{padding-left:7px;padding-right:22px;background-position:right 4px center}.refresh{padding:10px 8px}.primary{gap:4px}.bar label{font-size:10px}.pill{font-size:12px}.kpi .row{font-size:13px}}
+@media(max-width:365px){.heading .controls{display:grid;grid-template-columns:auto 1fr}.heading .primary{grid-column:1/-1}}
+</style></head>
+<body>
+<div class="top"><header class="wrap"><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#087661"/><path d="M8 25V15l5-4 5 5 10-9v8L18 24l-5-5v6Z" fill="#b5f2d7"/><path d="M22 25v-3l6-5v8z" fill="white"/></svg>Monotributo</div>
+<nav id="nav" aria-label="Secciones"></nav><span class="badge"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg>Acceso privado</span></header></div>
+<main class="wrap">
+<div class="row heading"><div><h1 id="title"></h1><p class="muted" id="subtitle"></p></div>
+<div class="controls"><button class="refresh" aria-label="Actualizar desde Supabase" title="Actualizar desde Supabase" onclick="location.reload()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11a8 8 0 1 0-1 5M20 4v7h-7"/></svg></button><select id="period" aria-label="Período"></select><button class="primary" onclick="simulate()"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none"><path d="M10 3v14M3 10h14"/></svg>Simular factura</button></div></div>
+<section id="content"></section>
+<footer id="footer"></footer></main>
+<dialog id="sim" aria-labelledby="simtitle"><div class="row"><h2 id="simtitle">Simular factura</h2><button aria-label="Cerrar" class="close" onclick="$('sim').close()">×</button></div>
+<p class="muted spaced" id="simdate"></p>
+<label>Emisor<select id="who" onchange="calc()"><option value="0">Diego</option><option value="1">Lucía</option></select></label>
+<label>Importe en pesos<input id="amount" type="text" autocomplete="off" placeholder="Ej. 1.500.000,00" inputmode="decimal" oninput="calc()"></label>
+<div id="result" aria-live="polite"></div>
+<p class="note">La simulación no guarda movimientos ni solicita un CAE a ARCA.</p><button class="primary" onclick="$('sim').close()">Listo</button></dialog>
+<script>
+const D=__DATOS__, $=id=>document.getElementById(id)
+const names=['Diego','Lucía','Total familiar'],colors=['#10a486','#8571db','#89e6c6'],months='Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic'.split(' ')
+const fmt=(x,n=0)=>x.toLocaleString('es-AR',{minimumFractionDigits:n,maximumFractionDigits:n})
+const cash=x=>'$ '+fmt(x/100,x%100?2:0), pct=(x,m)=>fmt(100*x/m,1)+' %', date=d=>d.split('-').reverse().join('/')
+const year=+D.date.slice(0,4),mm=+D.date.slice(5,7),ym=(y,m)=>y+'-'+String(m).padStart(2,'0')
+const start=new Date(Date.UTC(year-1,mm-1,Math.min(+D.date.slice(8),new Date(Date.UTC(year-1,mm,0)).getUTCDate())+1)).toISOString().slice(0,10)
+const rolling=D.bills.filter(r=>r[3]>=start&&r[3]<=D.date)
+const sum=(rows,i)=>rows.reduce((t,r)=>t+(i===2||r[0]===i?r[4]:0),0)
+const cap=i=>i===2?cap(0)+cap(1):D.rates[D.people[i][1]]
+const type=t=>({0:'Sin tipo informado',11:'Factura C',211:'FCE MiPyME C'})[t]
+const avatar=i=>`<span class="avatar ${i===1?'lucia':''}">${i===2?'<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="6" r="3"/><path d="M1 17v-2q0-4 6-4t6 4v2M13 3q5 3 0 6m2 2q4 1 4 6"/></svg>':names[i][0]}</span>`
+const dot=i=>`<i class="dot" style="background:${colors[i]}"></i>`
+const progress=(v,m,i)=>`<div class="meter"><div style="background:${v>m?'#e16944':colors[i]};width:${Math.min(100,100*v/m)}%"></div></div>`
+const delta=(x)=>`${x<0?'Exceso':'Margen'} <strong>${cash(Math.abs(x))}</strong>`
+const sections=['Resumen','Comprobantes','Categorías','Revisión']
+let section=0,page=0,filter='',issuer='',month='',period='rolling'
+const years=[...new Set([year,...D.bills.map(r=>+r[3].slice(0,4))])].sort((a,b)=>b-a)
+$('period').innerHTML='<option value="rolling">Últimos 12 meses</option>'+years.map(y=>`<option value="${y}">Año ${y}</option>`).join('')+'<option value="all">Todo el historial</option>'
+$('period').onchange=e=>{period=e.target.value;page=0;month='';render()}
+const selected=()=>period==='rolling'?rolling:D.bills.filter(r=>period==='all'||r[3].startsWith(period+'-'))
+const range=()=>period==='rolling'?date(start)+' al '+date(D.date):period==='all'?years.at(-1)+' – '+years[0]:'Enero a diciembre de '+period
+function go(i){section=i;filter='';issuer='';month='';page=0;render();window.scrollTo(0,0)}
+window.addEventListener("pageshow",event=>{if(event.persisted)location.reload()})
+function render(){
+ $('nav').innerHTML=sections.map((s,i)=>`<button class="${i===section?'active':''}" onclick="go(${i})">${s}${i===3?' ('+D.issues.length+')':''}</button>`).join('')
+ $('title').textContent=['Resumen de facturación','Comprobantes','Categorías de monotributo','Revisión del historial'][section]
+ $('period').style.display=section<2?'':'none'
+ $('subtitle').textContent=[range()+'  ·  Importes en pesos argentinos',range()+'  ·  Según fecha de emisión','Topes de ingresos brutos anuales desde el '+date(D.since),'Diferencias entre filas que identifican el mismo comprobante'][section]
+ $('footer').innerHTML=`Datos de la planilla al ${date(D.loaded||D.date)} · Supabase · Solo lectura · Sin pruebas de homologación<br>Los topes se controlan por contribuyente. El total familiar es informativo. <a href="https://www.arca.gob.ar/monotributo/categorias.asp" rel="noopener noreferrer" target="_blank">Consultar categorías en ARCA</a>`
+ if(section===0)overview()
+ if(section===1)historyView()
+ if(section===2)rates()
+ if(section===3)issues()
+}
+function kpi(rows,i,active){
+ const v=sum(rows,i),m=cap(i),n=rows.filter(r=>i===2||r[0]===i).length
+ return `<article class="card kpi ${i===2?'family':''}"><div class="row"><div class="name">${avatar(i)}<h3>${names[i]}</h3></div><span class="pill">${!active?n+' registros':i===2?'Consolidado':'Categoría '+D.people[i][1]}</span></div>
+ <div class="value">${cash(v)}</div>
+ ${active?`<div class="row"><small>${i===2?'Suma de topes':'Tope'} ${cash(m)}</small><span class="pct">${pct(v,m)}</span></div>
+ ${progress(v,m,i)}<div class="row"><small>${v>m?'Exceso':i===2?'Margen conjunto':'Margen individual'}</small><strong>${cash(Math.abs(m-v))}</strong></div>`:'<small>Facturación del período</small>'}</article>`
+}
+function chart(rows){
+ let keys=period==='all'?[...years].reverse().map(String):period==='rolling'?Array.from({length:13},(_,i)=>new Date(Date.UTC(year-1,mm-1+i,1)).toISOString().slice(0,7)):months.map((_,i)=>ym(period,i+1))
+ if(period==='rolling'&&keys[0]<start.slice(0,7))keys.shift()
+ let values=keys.map(k=>[0,1].map(i=>sum(rows.filter(r=>r[3].startsWith(k)),i)))
+ const max=Math.max(1,...values.map(([a,b])=>a+b)),unit=max>=1e8?1e8:max>=1e5?1e5:100,step=Math.ceil(max/(4*unit))*unit
+ const scale=Array.from({length:5},(_,i)=>i)
+ return `<article class="card"><div class="row"><h2>${period==='all'?'Facturación anual':'Facturación mensual'}</h2><div class="legend"><span>${dot(0)}Diego</span><span>${dot(1)}Lucía</span></div></div>
+ <div class="plot"><div class="scale">${scale.map(i=>`<span style="bottom:${i*25}%">${i?fmt(i*step/unit)+(unit===1e8?' M':unit===1e5?' mil':''):'0'}</span>`).join('')}</div>
+ <div class="bars">${scale.map(i=>`<div class="grid" style="bottom:${i*25}%"></div>`).join('')}
+ ${values.map(([a,b],j)=>{
+ const k=keys[j],name=k.length===4?k:months[+k.slice(5)-1],label=k.length===4?name:name+' '+k.slice(0,4)
+ return `<button class="bar" aria-label="${label} · ${cash(a+b)}" onclick="drill('${k}')">${[a,b].map((v,i)=>v?`<i style="height:${25*v/step}%;background:${colors[i]}"></i>`:'').join('')}<label>${name}${keys.length===13&&(j===0||j===12)?' '+k.slice(2,4):''}</label>
+ <span class="tip" style="${j<keys.length/2?'left':'right'}:0">${label}<br>${dot(0)}Diego · ${cash(a)}<br>${dot(1)}Lucía · ${cash(b)}<br><b>Total · ${cash(a+b)}</b></span></button>`}).join('')}</div></div></article>`
+}
+function drill(k){
+ go(1);month=k
+ if(![...$('month').options].some(o=>o.value===k))$('month').add(new Option(k,k))
+ $('month').value=k;list()
+}
+function forecast(){
+ const days=1+(Date.parse(D.date)-Date.UTC(year,0,1))/86400000,total=(Date.UTC(year+1,0,1)-Date.UTC(year,0,1))/86400000
+ let rows=D.bills.filter(r=>r[3].startsWith(year+'-')&&r[3]<=D.date)
+ return `<article class="card"><h2>Proyección a diciembre</h2><small>Al 31/12/${year} · ritmo anualizado</small>
+ ${[0,1].map(i=>{let x=Math.round(sum(rows,i)*total/days);return `<div class="proj"><div class="row"><span>${dot(i)}${names[i]}</span><b>${cash(x)}</b></div><div class="row"><small>${pct(x,cap(i))} del tope</small><span class="${x>cap(i)?'attention':'muted'}">${x>cap(i)?'Excede el tope':'Dentro del tope'}</span></div></div>`}).join('')}
+ <p class="note">Estimación según el promedio diario desde el 1 de enero. Puede variar si la facturación es irregular.</p></article>`
+}
+function overview(){
+ const rows=selected(),active=period==='rolling'||+period===year
+ const cautions=active?[0,1].map(i=>sum(rows,i)>=cap(i)*.9?`<p class="warn info">${names[i]} · ${pct(sum(rows,i),cap(i))} del tope. ${delta(cap(i)-sum(rows,i))}</p>`:'').join(''):''
+ 
+ $('content').innerHTML=`<div class="cards">${[0,1,2].map(i=>kpi(rows,i,active)).join('')}</div>${cautions}
+ ${rows.some(r=>r[5]!=='ok')?'<div class="warn info">Hay fechas provisorias en este período. Consultá Revisión.</div>':''}
+ <div class="split">${chart(rows)}${active?forecast():`<article class="card"><h2>Datos del período</h2><div class="value">${rows.length}</div>Comprobantes incluidos<p class="note">El historial refleja las filas disponibles en la planilla. Puede haber meses sin cargar. Los topes vigentes se muestran solo en el período actual.</p><button class="link" onclick="go(3)">Revisar diferencias</button></article>`}</div>
+ <article class="card"><div class="row"><h2>Últimos comprobantes</h2><button class="link" onclick="go(1)">Ver todos (${rows.length})</button></div>${table(rows.slice(0,5))}</article>`
+}
+
+function table(rows){
+ if(!rows.length)return '<p class="blank">No hay comprobantes para esta selección.</p>'
+ return `<div class="scroll"><table><thead><tr><th>Emisión</th><th>Emisor</th><th>Tipo</th><th>Comprobante</th><th>Importe en ARS</th></tr></thead><tbody>${rows.map(([i,t,n,d,v,s])=>`<tr><td>${date(d)} ${s==='fecha'?'<span class="attention">Provisoria</span>':''}</td><td>${avatar(i)}${names[i]}</td><td>${type(t)}</td><td>${n}</td><td>${cash(v)}</td></tr>`).join('')}</tbody></table></div>`
+}
+function historyView(){
+ const keys=[...new Set(selected().map(r=>r[3].slice(0,7)))]
+ $('content').innerHTML=`<article class="card"><div class="row"><h2>Historial</h2><button onclick="csv()">Descargar CSV</button></div>
+ <div class="controls filters"><select id="issuer" aria-label="Emisor"><option value="">Ambos emisores</option><option value="0">Diego</option><option value="1">Lucía</option></select>
+ <select id="month" aria-label="Mes"><option value="">Todo el período</option>${period==='all'?years.map(y=>`<option>${y}</option>`).join(''):''}${keys.map(k=>`<option value="${k}">${months[+k.slice(5)-1]} ${k.slice(0,4)}</option>`).join('')}</select>
+ <input type="search" id="filter" placeholder="Buscar tipo o número" aria-label="Buscar"></div><div id="list"></div></article>`
+ $('issuer').value=issuer;$('month').value=month;$('filter').value=filter
+ for(const id of ['issuer','month','filter']) $(id).oninput=()=>{issuer=$('issuer').value;month=$('month').value;filter=$('filter').value;page=0;list()}
+ list()
+}
+function viewRows(){return selected().filter(r=>(!issuer||r[0]===+issuer)&&r[3].startsWith(month)&&(type(r[1])+' '+r[2]+' '+r[1]).toLowerCase().includes(filter.toLowerCase().trim()))}
+function list(){
+ const rows=viewRows(),last=Math.max(0,Math.ceil(rows.length/12)-1)
+ $('list').innerHTML=table(rows.slice(page*12,page*12+12))+`<div class="row pager"><span>${rows.length} comprobantes · <b>${cash(sum(rows,2))}</b></span><div class="controls"><button ${page===0?'disabled':''} onclick="page--;list()">Anterior</button>${page+1} / ${last+1}<button ${page>=last?'disabled':''} onclick="page++;list()">Siguiente</button></div></div>`
+}
+function csv(){
+ const data=['Fecha;Emisor;Tipo;Comprobante;Importe ARS;Fecha provisional',...viewRows().map(([i,t,n,d,v,s])=>[date(d),names[i],type(t),n,(v/100).toFixed(2).replace('.',','),s==='fecha'?'Sí':'No'].join(';'))]
+ const url=URL.createObjectURL(new Blob(['\ufeff'+data.join('\r\n')],{type:'text/csv;charset=utf-8'}))
+ const a=document.createElement('a');a.href=url;a.download='Comprobantes-'+period+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)
+}
+function rates(){
+ $('content').innerHTML=`<article class="card"><h2>Ingresos por categoría</h2><div class="scroll"><table><thead><tr><th>Categoría</th><th>Emisores</th><th>Tope anual en ARS</th></tr></thead><tbody>
+ ${Object.entries(D.rates).map(([k,v])=>{let people=D.people.filter(p=>p[1]===k).map(p=>p[0]).join(' y ');return `<tr class="${people?'selected':''}"><td>${k}</td><td>${people||'—'}</td><td>${cash(v)}</td></tr>`}).join('')}</tbody></table></div><p class="note">El panel compara los ingresos registrados con el tope de la categoría informada. La recategorización también requiere revisar los demás parámetros aplicables. <a target="_blank" rel="noopener noreferrer" href="https://www.arca.gob.ar/monotributo/ayuda/recategorizacion.asp">Ver guía de ARCA</a></p></article>`
+}
+function issues(){
+ const rejected=D.issues.filter(r=>r[5]==='importe').length
+ $('content').innerHTML=`<article class="card"><h2>${D.raw} filas de origen · ${D.bills.length} comprobantes incluidos</h2><p class="info">Se agrupó por emisor, tipo, punto de venta y número. Hay ${D.issues.length-rejected} casos con fecha provisoria y ${rejected} con importes en conflicto, excluidos de los totales.</p>
+ <p class="muted">Para las fechas se tomó la primera fila de la pestaña del año más reciente. Para resolver cada diferencia, cotejá el comprobante original, corregí la planilla y volvé a importarla.</p></article>`+
+ [...D.issues].sort((a,b)=>b[5].localeCompare(a[5])).map(([i,t,n,d,v,s,sources])=>`<details class="card review"><summary style="cursor:pointer"><b>${names[i]} · ${type(t)} · ${n}</b> <span class="attention">${s==='importe'?'Excluido por importe':'Fecha provisoria · '+date(d)}</span></summary>
+ <div class="scroll"><table><thead><tr><th>Pestaña</th><th>Fila</th><th>Fecha</th><th>Importe</th></tr></thead><tbody>${sources.map(([dd,vv,h,f])=>`<tr><td>${h}</td><td>${f}</td><td>${date(dd)}</td><td>${cash(vv)}</td></tr>`).join('')}</tbody></table></div></details>`).join('')
+}
+function simulate(){
+ $('simdate').textContent='Últimos 12 meses al '+date(D.date)+' · Solo simulación'
+ $('amount').value='';calc();$('sim').showModal();$('amount').focus()
+}
+function money(s){
+ s=s.trim()
+ if(!/^(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{1,2})?$/.test(s))return 0
+ const [whole,cents='']=s.replaceAll('.','').split(',')
+ const v=Number(whole)*100+Number(cents.padEnd(2,'0'))
+ return Number.isSafeInteger(v)&&v<=9999999999999?v:0
+}
+function calc(){
+ const i=+$('who').value,x=money($('amount').value),v=sum(rolling,i),m=cap(i)
+ $('result').innerHTML=`<div class="row">Margen actual de ${names[i]} <b>${cash(m-v)}</b></div>`
+ if(!x){$('result').innerHTML+='<small>Ingresá un importe positivo. Usá coma para los centavos.</small>';return}
+ const next=v+x,left=m-next
+ $('result').innerHTML+=`<div class="row">Total simulado <b>${cash(next)}</b></div>${progress(next,m,i)}
+ <p class="${left<=m*.1?'warn':''}">${left<0?'Supera el tope por':left===0?'Alcanza el tope. Margen':'Quedarían'} <b>${cash(Math.abs(left))}</b> · ${pct(next,m)}</p>
+ <p class="note">Total familiar simulado · ${cash(sum(rolling,2)+x)}<br>El margen de un emisor no amplía el del otro.</p>`
+}
+render()
+</script></body></html>

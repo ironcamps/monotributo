@@ -1,0 +1,15 @@
+.env*
+!.env.example
+privado/
+node_modules/
+dist/
+.wrangler/
+supabase/.temp/
+*.sqlite*
+*.key
+*.pem
+*.crt
+*.csr
+*.xlsx
+*.log
+.DS_Store

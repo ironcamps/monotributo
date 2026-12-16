@@ -2,7 +2,11 @@
 
 Panel de consulta y simulación. El servidor recupera en cada recarga el lote más reciente de Supabase. La planilla y el entorno de homologación de ARCA permanecen separados. La carga de nuevos lotes se realiza desde la herramienta local existente.
 
-## Acceso
+## Versión para Firebase Hosting
+
+La [guía de Firebase](firebase-web/README.md) describe el ingreso con Google y la consulta mediante Supabase. Usá npm run build:firebase para preparar la interfaz. El código anterior sigue disponible para el alojamiento con ChatGPT.
+
+## Acceso en la versión de ChatGPT
 
 Mantener el alojamiento limitado al propietario. La plataforma autentica con ChatGPT y entrega la cabecera de identidad en el servidor. Nunca exponer directamente el Worker a Internet ni aceptar cabeceras de identidad de visitantes sin un intermediario que las verifique. La ruta /api/panel está sujeta a los mismos controles que la portada. No hay rutas de escritura.
 

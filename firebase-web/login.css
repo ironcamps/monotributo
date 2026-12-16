@@ -1,0 +1,16 @@
+[hidden]{display:none!important}
+#gate{min-height:100svh;display:grid;place-items:center;padding:30px 16px;background:radial-gradient(ellipse at 25% 21%,#e2f3ec,transparent 65%),#f4f7f7}
+.entry{width:min(880px,100%);display:grid;grid-template-columns:1fr 1fr;box-shadow:0 24px 80px #153a3917;overflow:hidden;border-radius:24px;background:white}
+.intro{background:#123e40;color:#fff;position:relative;padding:42px 44px 170px}
+.signature{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:650;letter-spacing:-.6px}
+.intro h1{font-size:clamp(38px,5vw,56px);letter-spacing:-2px;margin:48px 0 20px;line-height:1.05}
+.intro p{color:#c8e6de;line-height:1.6;max-width:31ch}
+.illustration{display:block;width:100%;position:absolute;bottom:-1px;left:0}
+.access{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:48px;min-width:0}
+.access h2{font-size:28px;letter-spacing:-1px;margin:18px 0 8px}
+.access p{color:var(--muted);line-height:1.6}
+.access button{width:100%;padding:14px;margin:26px 0 12px;transition:background .2s}
+.access #notice{font-size:14px;min-height:24px}
+.access #retry{margin:8px 0 0}
+#exit{font-size:14px;padding:8px 12px}
+@media(max-width:700px){.entry{grid-template-columns:1fr;max-width:425px}.intro{padding:24px 28px 88px}.intro h1{font-size:34px;margin:26px 0 12px}.intro h1 br{display:none}.intro p{font-size:15px;max-width:35ch}.illustration{height:84px;width:auto;right:0;left:auto}.access{padding:28px}.access>svg{display:none}.access h2{margin:0 0 8px;font-size:24px}.access button{margin-top:18px}#gate{padding:15px}}

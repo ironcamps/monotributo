@@ -13,3 +13,7 @@ supabase/.temp/
 *.xlsx
 *.log
 .DS_Store
+
+.firebase/
+.firebaserc
+firebase.private.json

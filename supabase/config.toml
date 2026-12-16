@@ -1,0 +1,4 @@
+project_id = "monotributo-familiar"
+[functions.monotributo-panel]
+# La función comprueba el JWT firmado por Google, distinto de un JWT de Supabase.
+verify_jwt = false

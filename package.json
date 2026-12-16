@@ -1,7 +1,14 @@
 {
-  "name":"monotributo-familiar",
-  "private":true,
-  "type":"module",
-  "scripts":{"build":"node build.mjs","test":"node build.mjs && node --test worker.test.mjs","dev":"node build.mjs && node preview.mjs"},
-  "engines":{"node":">=20"}
+  "name": "monotributo-familiar",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node firebase-web/build.mjs && node --check dist/firebase/auth.js && node --check dist/firebase/dashboard.js && node --test worker.test.mjs firebase-web/*.test.mjs",
+    "dev": "node build.mjs && node preview.mjs",
+    "build:firebase": "node firebase-web/build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }

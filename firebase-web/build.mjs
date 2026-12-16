@@ -42,3 +42,4 @@ await mkdir('dist/firebase',{recursive:true});
 for(const [name,value] of Object.entries({'index.html':html,'panel.css':styles,'dashboard.js':source}))
   await writeFile('dist/firebase/'+name,value);
 await copyFile('firebase-web/auth.js','dist/firebase/auth.js');
+await copyFile('firebase-web/emitir.js','dist/firebase/emitir.js');

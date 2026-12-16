@@ -1,4 +1,5 @@
 import {mount} from './dashboard.js';
+import {mountEmitir} from './emitir.js';
 const byId=id=>document.getElementById(id);
 const login=byId('google'),notice=byId('notice'),retry=byId('retry');
 const endpoint='https://ofhiogczijhzkuqdjwvz.supabase.co/functions/v1/monotributo-panel';
@@ -55,6 +56,7 @@ async function main(){
       const data=await res.json();
       if(auth.currentUser?.uid!==user.uid)return;
       mount(data);
+      mountEmitir({getToken:()=>user.getIdToken(),names:data.people.map(p=>p[0])});
       byId('exit').onclick=async()=>{
         byId('dashboard').hidden=true;byId('dashboard').replaceChildren();
         await sdk.signOut(auth);location.replace('/');
